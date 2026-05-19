@@ -1,0 +1,32 @@
+name: Daily mobile dev newsfeed
+
+on:
+  schedule:
+    # GitHub cron is UTC only.
+    # 9:00 AM IST = 03:30 UTC
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  post-to-teams:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Post newsfeed to Teams
+        env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          WEBHOOK_FORMAT: adaptivecard
+        run: python scripts/post_newsfeed.py
