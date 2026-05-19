@@ -21,18 +21,11 @@ Posts a daily digest of recent mobile development articles to a Microsoft Teams 
 
 ```bash
 cd /Users/pranjalvyas/Documents/Experimental/newsfeed
-git init
-git add .
-git commit -m "Add daily mobile dev newsfeed for Teams"
-gh repo create newsfeed --private --source=. --push
-```
-
-Or create a repo on github.com, then:
-
-```bash
-git remote add origin https://github.com/YOUR_USER/newsfeed.git
+git remote add origin https://github.com/cerebusY2K/newsletter.git
 git push -u origin main
 ```
+
+Repo: https://github.com/cerebusY2K/newsletter
 
 ### 3. Add secret
 
